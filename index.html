@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathMaster F1</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fc;
+      color: #1e293b;
+    }
+
+    header {
+      background: #174ea6;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      margin-bottom: 0;
+      color: #dbeafe;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 24px 16px;
+    }
+
+    .welcome {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+
+    .welcome h2 {
+      margin-top: 0;
+      color: #174ea6;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .topic {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .topic h3 {
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    .topic p {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #174ea6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 550px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>MathMaster F1</h1>
+    <p>Your Form 1 Mathematics Learning Companion</p>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <h2>Welcome, Student!</h2>
+      <p>Ready to improve your mathematics?</p>
+      <p>Choose a topic below and start practising.</p>
+    </section>
+
+    <h2>Mathematics Topics</h2>
+
+    <section class="topics">
+
+      <div class="topic">
+        <h3>01. Rational Numbers</h3>
+        <p>Integers, fractions and decimals</p>
+        <button>Start Practice</button>
+      </div>
+
+      <div class="topic">
+        <h3>02. Factors and Multiples</h3>
+        <p>Factors, multiples, HCF and LCM</p>
+        <button>Start Practice</button>
+      </div>
+
+      <div class="topic">
+        <h3>03. Squares, Square Roots, Cubes and Cube Roots</h3>
+        <p>Explore numbers and their powers</p>
+        <button>Start Practice</button>
+      </div>
+
+      <div class="topic">
+        <h3>04. Ratios, Rates and Proportions</h3>
+        <p>Understand mathematical relationships</p>
+        <button>Start Practice</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    MathMaster F1 | Learn, Practise, Improve!
+  </footer>
+
+</body>
+</html>
