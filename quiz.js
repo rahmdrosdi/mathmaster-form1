@@ -89,3 +89,82 @@ function nextQuestion() {
 function getScore() {
   return score;
 }
+function startQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  document.querySelector(".topics").style.display = "none";
+  document.getElementById("quiz-area").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById("question-number").textContent =
+    `Question ${currentQuestion + 1} of ${questions.length}`;
+
+  document.getElementById("question-text").textContent = q.question;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next-button").style.display = "none";
+
+  const optionsArea = document.getElementById("answer-options");
+  optionsArea.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.style.display = "block";
+    button.style.width = "100%";
+    button.style.margin = "10px 0";
+    button.style.textAlign = "left";
+    button.onclick = () => selectAnswer(index);
+    optionsArea.appendChild(button);
+  });
+}
+
+function selectAnswer(index) {
+  const result = checkAnswer(index);
+  const q = questions[currentQuestion];
+  const feedback = document.getElementById("feedback");
+
+  if (result.correct) {
+    feedback.textContent = "Correct! Well done! " + result.explanation;
+    feedback.style.color = "green";
+  } else {
+    feedback.textContent = "Not quite! The correct answer is " +
+      q.options[q.answer] + ". " + result.explanation;
+    feedback.style.color = "red";
+  }
+
+  document.querySelectorAll("#answer-options button").forEach(button => {
+    button.disabled = true;
+  });
+
+  document.getElementById("next-button").style.display = "inline-block";
+
+  if (currentQuestion === questions.length - 1) {
+    document.getElementById("next-button").textContent = "See My Results";
+  }
+}
+
+function goToNextQuestion() {
+  nextQuestion();
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById("question-number").style.display = "none";
+  document.getElementById("question-text").style.display = "none";
+  document.getElementById("answer-options").style.display = "none";
+  document.getElementById("feedback").style.display = "none";
+  document.getElementById("next-button").style.display = "none";
+  document.getElementById("quiz-result").style.display = "block";
+
+  document.getElementById("final-score").textContent =
+    `You scored ${getScore()} out of ${questions.length}!`;
+}
