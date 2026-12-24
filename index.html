@@ -150,7 +150,23 @@
       </div>
 
     </section>
+<section id="quiz-area" style="display:none; background:white; padding:24px; border-radius:14px; margin-top:25px;">
+  <h2 id="quiz-title">Rational Numbers</h2>
+  <p id="question-number"></p>
+  <h3 id="question-text"></h3>
+  <div id="answer-options"></div>
+  <p id="feedback"></p>
 
+  <button id="next-button" onclick="goToNextQuestion()" style="display:none;">
+    Next Question
+  </button>
+
+  <div id="quiz-result" style="display:none;">
+    <h2>Quiz Completed!</h2>
+    <h3 id="final-score"></h3>
+    <button onclick="location.reload()">Back to Home</button>
+  </div>
+</section>
   </main>
 
   <footer>
